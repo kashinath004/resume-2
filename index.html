@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kashinath B R - Web Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-img i {
+            font-size: 60px;
+            color: #777;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+        
+        section {
+            padding: 50px 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #182848;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            border-radius: 2px;
+        }
+        
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .education-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        .education-item h3 {
+            color: #4b6cb7;
+            margin-bottom: 10px;
+        }
+        
+        .education-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .education-item p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .course-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .course-tag {
+            background: #eef1f8;
+            color: #4b6cb7;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-category h3 {
+            color: #4b6cb7;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .project-img {
+            height: 180px;
+            background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .project-content {
+            padding: 20px;
+        }
+        
+        .project-content h3 {
+            color: #182848;
+            margin-bottom: 10px;
+        }
+        
+        .project-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tech-tag {
+            background: #eef1f8;
+            color: #4b6cb7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .project-links a {
+            color: #4b6cb7;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        footer {
+            background: #182848;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-details {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+           <div class="profile-img">
+              <img src="photo 3.jpg" alt="Profile Photo" style="width:150%;height:100%;border-radius:50%;object-fit:cover;">
+            </div>
+            <h1>Kashinath B R</h1>
+            <div class="title">Web Developer & Frontend Specialist</div>
+            <div class="contact-info">
+                <a href="tel:8075770663"><i class="fas fa-phone"></i> +91 8075770663</a>
+                <a href="mailto:kashibr2004@gmail.com"><i class="fas fa-envelope"></i> kashibr2004@gmail.com</a>
+                <a href="https://linkedin.com/in/kashinath-b-r-ab7031255" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                 <a href="https://github.com/kashinath004" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Kollam, Kerala</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>I am a passionate web developer with expertise in React.js, Node.js, and modern web development technologies. I enjoy creating responsive, user-friendly web applications with clean code and intuitive interfaces. Currently seeking opportunities to further enhance my skills and contribute to innovative projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>Amrita School of Biotechnology</h3>
+                <div class="education-details">
+                    <span>Graduate in Microbiology</span>
+                    <span>2025</span>
+                </div>
+                <p>Amritapuri, Kerala</p>
+                <div class="course-list">
+                    <span class="course-tag">ELISA</span>
+                    <span class="course-tag">Staining Techniques</span>
+                    <span class="course-tag">Gel Electrophoresis</span>
+                    <span class="course-tag">TLC</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>Amrita School of Biotechnology</h3>
+                <div class="education-details">
+                    <span>Post-Graduate in Bioinformatics</span>
+                    <span>2027</span>
+                </div>
+                <p>Amritapuri, Kerala</p>
+                <div class="course-list">
+                    <span class="course-tag">BLAST</span>
+                    <span class="course-tag">Biopython</span>
+                    <span class="course-tag">Machine Learning</span>
+                    <span class="course-tag">Molecular Docking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fab fa-react"></i> Frontend</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> React.js</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> HTML5 & CSS3</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> JavaScript (ES6+)</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> Responsive Design</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fab fa-node-js"></i> Backend</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> Node.js</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> Express.js</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> RESTful APIs</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> MongoDB</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Tools & Methods</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> Git & GitHub</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> npm & yarn</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> Webpack</li>
+                        <li><i class="fas fa-check-circle" style="color: #4b6cb7;"></i> Agile Development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Kashinath B R. All rights reserved.</p>
+            <p>Designed and built with ❤️ using HTML, CSS, and JavaScript</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for elements on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.skill-category, .project-card, .education-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
